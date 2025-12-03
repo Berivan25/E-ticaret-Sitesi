@@ -1,0 +1,273 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeRa Moda - Giriş Yap</title>
+    <script src="auth.js" ></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .navbar {
+            background-color: #333;
+            padding: 15px;
+            text-align: center;
+        }
+        .navbar a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .tab {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .tab button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .tab button.active {
+            background-color: #555;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover {
+            background-color: #555;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .success {
+            color: green;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="sepet.html">Sepet</a>
+        <a href="favoriler.html">Favoriler</a>
+    </div>
+
+    <div class="container">
+        <div class="tab">
+            <button class="active" onclick="showTab('login')">Giriş Yap</button>
+            <button onclick="showTab('register')">Üye Ol</button>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+        <div id="success" class="success" style="display: none;"></div>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">E-posta</label>
+                <input type="email" id="login-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Şifre</label>
+                <input type="password" id="login-password" name="password" required>
+            </div>
+            <button type="submit">Giriş Yap</button>
+        </form>
+
+        <form id="register-form" style="display: none;">
+            <div class="form-group">
+                <label for="register-ad">Ad</label>
+                <input type="text" id="register-ad" name="ad" required>
+            </div>
+            <div class="form-group">
+                <label for="register-soyad">Soyad</label>
+                <input type="text" id="register-soyad" name="soyad" required>
+            </div>
+            <div class="form-group">
+                <label for="register-kullaniciadi">Kullanıcı Adı</label>
+                <input type="text" id="register-kullaniciadi" name="kullaniciadi" required>
+            </div>
+            <div class="form-group">
+                <label for="register-telefon">Telefon Numarası</label>
+                <input type="text" id="register-telefon" name="telefon">
+            </div>
+            <div class="form-group">
+                <label for="register-email">E-posta</label>
+                <input type="email" id="register-email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Şifre</label>
+                <input type="password" id="register-password" name="sifre" required>
+            </div>
+            <button type="submit">Üye Ol</button>
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>2025 BeRa Moda. Tüm hakları saklıdır.</p>
+    </div>
+
+   <script>
+    // Bu fonksiyon, hangi sekmenin gösterileceğini kontrol eder
+    function showTab(tabName) {
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginButton = document.querySelector('.tab button:nth-child(1)'); // İlk butonu seç
+        const registerButton = document.querySelector('.tab button:nth-child(2)'); // İkinci butonu seç
+
+        if (tabName === 'login') {
+            // Eğer giriş sekmesi seçiliyse
+            loginForm.style.display = 'block'; // Giriş formunu göster
+            registerForm.style.display = 'none'; // Üye ol formunu gizle
+            loginButton.classList.add('active'); // Giriş butonunu aktif yap
+            registerButton.classList.remove('active'); // Üye ol butonunun aktifliğini kaldır
+        } else if (tabName === 'register') {
+            // Eğer üye ol sekmesi seçiliyse
+            loginForm.style.display = 'none'; // Giriş formunu gizle
+            registerForm.style.display = 'block'; // Üye ol formunu göster
+            loginButton.classList.remove('active'); // Giriş butonunun aktifliğini kaldır
+            registerButton.classList.add('active'); // Üye ol butonunu aktif yap
+        }
+    }
+
+    // Giriş formu gönderme işlemi
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault(); // Formun varsayılan gönderme işlemini engelle
+        const email = document.getElementById('login-email').value;
+        const sifre = document.getElementById('login-password').value;
+        const errorDiv = document.getElementById('error');
+        const successDiv = document.getElementById('success');
+
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ email, sifre }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                errorDiv.style.display = 'none';
+                successDiv.textContent = 'Giriş başarılı! Anasayfaya yönlendiriliyorsunuz...';
+                successDiv.style.display = 'block';
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userName', data.ad); // Kullanıcı adını saklıyoruz
+                localStorage.setItem('userEmail', data.email); // Kullanıcı e-postasını saklıyoruz
+                setTimeout(() => {
+                    window.location.href = 'index.html'; // 2 saniye sonra ana sayfaya yönlendir
+                }, 2000);
+            } else {
+                errorDiv.textContent = data.message || 'Giriş başarısız.';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+            }
+        } catch (error) {
+            errorDiv.textContent = 'Sunucu hatası, lütfen tekrar deneyin.';
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+            console.error('Giriş Hatası:', error);
+        }
+    });
+
+    // Üye ol formu gönderme işlemi
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+        e.preventDefault(); // Formun varsayılan gönderme işlemini engelle
+        const ad = document.getElementById('register-ad').value;
+        const soyad = document.getElementById('register-soyad').value;
+        const kullaniciadi = document.getElementById('register-kullaniciadi').value;
+        const telefon = document.getElementById('register-telefon').value;
+        const email = document.getElementById('register-email').value;
+        const sifre = document.getElementById('register-password').value;
+        const errorDiv = document.getElementById('error');
+        const successDiv = document.getElementById('success');
+
+        try {
+            const response = await fetch('http://localhost:5000/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ ad, soyad, kullaniciadi, telefon, email, sifre }),
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                errorDiv.style.display = 'none';
+                successDiv.textContent = 'Kayıt başarılı! Şimdi giriş yapabilirsiniz.';
+                successDiv.style.display = 'block';
+                // İsteğe bağlı olarak başarılı kayıttan sonra giriş sekmesine geç
+                showTab('login');
+                // Kayıt formunu temizle
+                document.getElementById('register-form').reset();
+            } else {
+                errorDiv.textContent = data.message || 'Kayıt başarısız.';
+                errorDiv.style.display = 'block';
+                successDiv.style.display = 'none';
+            }
+        } catch (error) {
+            errorDiv.textContent = 'Sunucu hatası, lütfen tekrar deneyin.';
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+            console.error('Kayıt Hatası:', error);
+        }
+    });
+    </script>
+    
+</body>
+</html>

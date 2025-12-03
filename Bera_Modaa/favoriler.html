@@ -1,0 +1,465 @@
+<!--<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoriler</title>
+    <script src="auth.js" defer></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f7f7f7;
+      color: #333;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      background-color: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #222;
+    }
+    .favorites-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .favorite-card {
+      background-color: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .favorite-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    .favorite-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #f5f5f5;
+    }
+    .favorite-details {
+      padding: 15px;
+    }
+    .favorite-details h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #222;
+    }
+    .favorite-details p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .favorite-actions {
+      padding: 10px 15px;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .remove-btn {
+      background-color: #e91e63;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background-color 0.2s;
+    }
+    .remove-btn:hover {
+      background-color: #c2185b;
+    }
+    .continue-shopping, .go-to-cart {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    .continue-shopping {
+      background-color: #666;
+      color: #fff;
+    }
+    .go-to-cart {
+      background-color: #e91e63;
+      color: #fff;
+    }
+    .continue-shopping:hover, .go-to-cart:hover {
+      opacity: 0.9;
+    }
+    .empty-message {
+      text-align: center;
+      padding: 50px;
+      color: #888;
+      font-size: 18px;
+    }
+
+
+
+    .favorites-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    position: relative;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+.favorite-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: red;
+}
+
+.favorites-buttons {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.favorites-buttons a {
+    margin: 0 10px;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid #007bff;
+    border-radius: 5px;
+}
+  </style>
+</head>
+<body>
+  <h1>FAVORİLERİNİZ</h1>
+    <div class="favorites-container">
+        <-- Favori ürünler burada dinamik olarak listelenecek
+    </div>
+    <div class="favorites-buttons">
+        <a href="urunler.html">← ALIŞVERİŞE DEVAM ET</a>
+        <a href="sepet.html">SEPETE GİT →</a>
+    </div>
+
+  <script>
+    let favoriteItems = JSON.parse(localStorage.getItem('favoriteItems')) || [];
+
+    function renderFavoriteItems() {
+      const favoriteItemsContainer = document.getElementById("favorite-items");
+      favoriteItemsContainer.innerHTML = "";
+
+      if (favoriteItems.length === 0) {
+        favoriteItemsContainer.innerHTML = '<div class="empty-message">Favori ürününüz bulunmamaktadır.</div>';
+        return;
+      }
+
+      favoriteItems.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "favorite-card";
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.name}" class="favorite-image">
+          <div class="favorite-details">
+            <h3>${item.name}</h3>
+            <p>Renk: ${item.color}</p>
+            <p>Beden: ${item.size}</p>
+          </div>
+          <div class="favorite-actions">
+            <button class="remove-btn" onclick="removeFavorite(${index})">Favorilerden Kaldır</button>
+          </div>
+        `;
+        favoriteItemsContainer.appendChild(card);
+      });
+      localStorage.setItem('favoriteItems', JSON.stringify(favoriteItems));
+    }
+
+    function removeFavorite(index) {
+      favoriteItems.splice(index, 1);
+      renderFavoriteItems();
+    }
+
+    window.onload = renderFavoriteItems;
+  </script>--
+</body>
+</html>-->
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favoriler</title>
+    <script src="auth.js" ></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f7f7f7;
+      color: #333;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      background-color: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #222;
+    }
+    .favorites-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .favorite-card {
+      background-color: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .favorite-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    .favorite-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background-color: #f5f5f5;
+    }
+    .favorite-details {
+      padding: 15px;
+    }
+    .favorite-details h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #222;
+    }
+    .favorite-details p {
+      margin: 5px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .favorite-actions {
+      padding: 10px 15px;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .remove-btn {
+      background-color: #e91e63;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background-color 0.2s;
+    }
+    .remove-btn:hover {
+      background-color: #c2185b;
+    }
+    .continue-shopping, .go-to-cart {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    .continue-shopping {
+      background-color: #666;
+      color: #fff;
+    }
+    .go-to-cart {
+      background-color: #e91e63;
+      color: #fff;
+    }
+    .continue-shopping:hover, .go-to-cart:hover {
+      opacity: 0.9;
+    }
+    .empty-message {
+      text-align: center;
+      padding: 50px;
+      color: #888;
+      font-size: 18px;
+    }
+
+
+    .favorites-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    padding: 15px;
+    width: 200px;
+    text-align: center;
+    position: relative;
+}
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+}
+
+.favorite-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: red;
+}
+
+.favorites-buttons {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.favorites-buttons a {
+    margin: 0 10px;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid #007bff;
+    border-radius: 5px;
+}
+  </style>
+</head>
+<body>
+  <h1>FAVORİLERİNİZ</h1>
+    <div class="favorites-container" id="favorite-items">
+        </div>
+    <div class="favorites-buttons">
+        <a href="urunler.html">← ALIŞVERİŞE DEVAM ET</a>
+        <a href="sepet.html">SEPETE GİT →</a>
+    </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async function() {
+        const favoriteItemsContainer = document.getElementById("favorite-items");
+
+        async function fetchAndRenderFavorites() {
+            try {
+                const response = await authorizedFetch('http://localhost:5000/api/auth/favorites', {
+                    method: 'GET'
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Favori ürünler çekilemedi.');
+                }
+
+                const favoriteItems = await response.json(); // Favori ürünler doğrudan array olarak gelir
+
+                favoriteItemsContainer.innerHTML = ""; // İçeriği temizle
+
+                if (favoriteItems.length === 0) {
+                    favoriteItemsContainer.innerHTML = '<div class="empty-message">Favori ürününüz bulunmamaktadır.</div>';
+                    return;
+                }
+
+                favoriteItems.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "favorite-card";
+                    card.innerHTML = `
+                        <img src="${item.resim || 'placeholder.jpg'}" alt="${item.urunAdi}" class="favorite-image">
+                        <div class="favorite-details">
+                            <h3>${item.urunAdi}</h3>
+                            <p>Stok Kodu: ${item.productId}</p>
+                            <p>Fiyat: ${item.indirimliFiyat ? `<span style="text-decoration: line-through;">${item.fiyat}₺</span> ${item.indirimliFiyat}₺` : `${item.fiyat}₺`}</p>
+                        </div>
+                        <div class="favorite-actions">
+                            <button class="remove-btn" data-product-id="${item.productId}">Favorilerden Kaldır</button>
+                        </div>
+                    `;
+                    favoriteItemsContainer.appendChild(card);
+                });
+
+                // Favorilerden Kaldır butonlarına event listener ekle
+                document.querySelectorAll('.remove-btn').forEach(button => {
+                    button.addEventListener('click', async function() {
+                        const productIdToRemove = this.dataset.productId;
+                        await removeFavorite(productIdToRemove);
+                    });
+                });
+
+            } catch (error) {
+                console.error('Favori ürünleri çekerken hata oluştu:', error);
+                favoriteItemsContainer.innerHTML = `<div class="empty-message">Favori ürünler yüklenirken bir hata oluştu: ${error.message}. Lütfen <a href="giris.html">giriş yapın</a> veya daha sonra tekrar deneyin.</div>`;
+            }
+        }
+
+        async function removeFavorite(productId) {
+            try {
+                const response = await authorizedFetch('http://localhost:5000/api/auth/favorites', {
+                    method: 'DELETE',
+                    body: JSON.stringify({ productId: productId })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Favori ürünü kaldırılamadı.');
+                }
+
+                const data = await response.json();
+                console.log(data.message);
+                alert(data.message);
+                fetchAndRenderFavorites(); // Listeyi yeniden yükle
+            } catch (error) {
+                console.error('Favoriden kaldırma sırasında hata:', error);
+                alert('Favoriden kaldırma başarısız: ' + error.message);
+            }
+        }
+
+        fetchAndRenderFavorites(); // Sayfa yüklendiğinde favorileri çek ve render et
+    });
+  </script>
+</body>
+</html>

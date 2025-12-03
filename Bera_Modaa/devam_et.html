@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödeme Sayfası</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+        }
+        .form-section, .summary-section {
+            flex: 1;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            font-size: 1.5em;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .section {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .section h3 {
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        .payment-option {
+            margin: 5px 0;
+        }
+        .payment-details, .kredi-karti-form {
+            display: none;
+            margin-left: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+        .kredi-karti-form input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 0.9em;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            display: none;
+            margin-top: 2px;
+        }
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px;
+            font-size: 0.9em;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        #odemeTamamla {
+            background-color: rgb(49, 51, 49);
+            color: white;
+        }
+        #adresDuzenle {
+            background-color: #007bff;
+            color: white;
+        }
+        .urun-listesi {
+            margin: 5px 0;
+        }
+        .urun-listesi img {
+            width: 50px;
+            height: auto;
+            vertical-align: middle;
+            margin-right: 10px;
+            border-radius: 4px;
+        }
+        .toplam-tutar {
+            font-weight: bold;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .form-section, .summary-section {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Sepetim</h2>
+
+    <div class="container">
+        <div class="form-section">
+            <form id="odemeForm">
+                <div class="section">
+                    <h3>Teslimat Adresi</h3>
+                    <div id="adresBilgileri"></div>
+                    <button type="button" id="adresDuzenle">Düzenle</button>
+                </div>
+
+                <div class="section">
+                    <h3>Kargo Seçenekleri</h3>
+                    <p>Yurtiçi Kargo</p>
+                    <label>
+                        <input type="checkbox" id="farkliFaturaAdresi">
+                        Fatura adresim farklı olsun
+                    </label>
+                </div>
+
+                <div class="section">
+                    <h3>Ödeme Yöntemleri</h3>
+                    <div class="payment-option">
+                        <label>
+                            <input type="radio" name="odemeYontemi" value="krediKarti" checked>
+                            Kredi Kartı
+                        </label>
+                        <div id="krediKartiForm" class="kredi-karti-form">
+                            <div>
+                                <label for="kartNumarasi">Kart Numarası</label>
+                                <div id="kartNumarasi-error" class="error-message">Lütfen doldurun</div>
+                                <input type="text" id="kartNumarasi" placeholder="1234 5678 9012 3456">
+                            </div>
+                            <div>
+                                <label for="sonKullanma">Son Kullanma Tarihi (AA/YY)</label>
+                                <div id="sonKullanma-error" class="error-message">Lütfen doldurun</div>
+                                <input type="text" id="sonKullanma" placeholder="MM/YY">
+                            </div>
+                            <div>
+                                <label for="cvv">CVV</label>
+                                <div id="cvv-error" class="error-message">Lütfen doldurun</div>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-option">
+                        <label>
+                            <input type="radio" name="odemeYontemi" value="havale">
+                            Havale
+                        </label>
+                        <div id="havaleDetaylari" class="payment-details">
+                            <p>BeRa MODA TEKSTIL SAN VE TIC LTD STI</p>
+                            <p>ALBARAKATURK - TRY - Merter Şube Kodu: 26 - Hesap No: 8840961-1</p>
+                            <p>IBAN: TR39 0020 3000 0884 0961 0000 01</p>
+                        </div>
+                    </div>
+                    <div class="payment-option">
+                        <label>
+                            <input type="radio" name="odemeYontemi" value="kapidaOdeme">
+                            Kapıda Ödeme
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="odemeTamamla">Ödemeyi Tamamla</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="summary-section">
+            <h3>Sipariş Özeti</h3>
+            <div id="siparisOzeti" class="urun-listesi"></div>
+            <p><strong>Kargo Ücreti:</strong> Ücretsiz</p>
+            <p class="toplam-tutar"><strong>Toplam Tutar:</strong> <span id="toplamTutar">₺0,00</span></p>
+        </div>
+    </div>
+
+    <script>
+        // localStorage'dan sepet.html'deki cartItems verilerini al
+        const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        console.log("Cart items loaded on devam_et.html:", cartItems); // Debugging
+
+        // Adres bilgilerini localStorage'dan al ve göster
+        const adresBilgileri = JSON.parse(localStorage.getItem('adresBilgileri'));
+        if (adresBilgileri) {
+            const adresDiv = document.getElementById('adresBilgileri');
+            adresDiv.innerHTML = `
+                <p><strong>${adresBilgileri.isim} ${adresBilgileri.soyisim}</strong></p>
+                <p>${adresBilgileri.adres}</p>
+                <p>${adresBilgileri.ilce}, ${adresBilgileri.sehir}</p>
+                <p>Telefon: ${adresBilgileri.telefon}</p>
+                <p>Fatura Tipi: ${adresBilgileri.faturaTipi}</p>
+                ${adresBilgileri.tcKimlik ? `<p>TC Kimlik: ${adresBilgileri.tcKimlik}</p>` : ''}
+            `;
+        }
+
+        // Adres düzenle butonu - URL parametresi eklenerek yönlendirme
+        document.getElementById('adresDuzenle').addEventListener('click', function() {
+            window.location.href = 'devam.html?edit=true';
+        });
+
+        // Sepet ürünlerini dinamik olarak göster ve hesapla
+        function guncelleSiparisOzeti() {
+            const siparisOzetiDiv = document.getElementById('siparisOzeti');
+            let toplam = 0;
+
+            if (cartItems.length === 0) {
+                siparisOzetiDiv.innerHTML = '<p>Sepetinizde ürün bulunmamaktadır.</p>';
+                document.getElementById('odemeTamamla').disabled = true; // Ödeme butonunu devre dışı bırak
+            } else {
+                // Ürünleri listele (fotoğraf ile birlikte)
+                siparisOzetiDiv.innerHTML = cartItems.map(item => {
+                    const urunToplam = item.totalPrice; // totalPrice zaten adet * birim fiyat olarak hesaplanmış
+                    toplam += urunToplam;
+                    return `<p><img src="${item.image}" alt="${item.name}"> ${item.name} (${item.color}, ${item.size}) - ${item.quantity} Adet - ₺${urunToplam.toFixed(2)}</p>`;
+                }).join('');
+                document.getElementById('odemeTamamla').disabled = false; // Ödeme butonunu aktif et
+            }
+
+            // Toplam tutarı güncelle
+            document.getElementById('toplamTutar').textContent = `₺${toplam.toFixed(2)}`;
+        }
+
+        // Sayfa yüklendiğinde sipariş özetini güncelle
+        window.onload = guncelleSiparisOzeti;
+
+        // Ödeme yöntemi seçildiğinde ilgili detayları göster/gizle
+        const krediKartiForm = document.getElementById('krediKartiForm');
+        const havaleDetaylari = document.getElementById('havaleDetaylari');
+
+        document.querySelectorAll('input[name="odemeYontemi"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                krediKartiForm.style.display = this.value === 'krediKarti' ? 'block' : 'none';
+                havaleDetaylari.style.display = this.value === 'havale' ? 'block' : 'none';
+            });
+        });
+
+        // Varsayılan olarak Kredi Kartı seçili olduğu için formu göster
+        krediKartiForm.style.display = 'block';
+
+        // Ödemeyi Tamamla butonu
+        document.getElementById('odemeTamamla').addEventListener('click', function() {
+            const odemeYontemi = document.querySelector('input[name="odemeYontemi"]:checked').value;
+
+            if (odemeYontemi === 'krediKarti') {
+                // Kredi kartı formu validasyonu
+                let hasError = false;
+
+                // Hata mesajlarını gizle
+                document.querySelectorAll('.error-message').forEach(function(error) {
+                    error.style.display = 'none';
+                });
+
+                const kartNumarasi = document.getElementById('kartNumarasi').value.trim();
+                if (!kartNumarasi) {
+                    document.getElementById('kartNumarasi-error').style.display = 'block';
+                    hasError = true;
+                }
+
+                const sonKullanma = document.getElementById('sonKullanma').value.trim();
+                if (!sonKullanma) {
+                    document.getElementById('sonKullanma-error').style.display = 'block';
+                    hasError = true;
+                }
+
+                const cvv = document.getElementById('cvv').value.trim();
+                if (!cvv) {
+                    document.getElementById('cvv-error').style.display = 'block';
+                    hasError = true;
+                }
+
+                if (hasError) {
+                    return; // Eğer hata varsa işlemi durdur
+                }
+            }
+
+            // Ödeme başarılı mesajı
+            alert(`Ödeme yöntemi: ${odemeYontemi} ile ödeme tamamlandı! Toplam: ₺${document.getElementById('toplamTutar').textContent}`);
+            localStorage.removeItem('adresBilgileri'); // Ödeme sonrası verileri temizle
+            localStorage.removeItem('cartItems'); // Sepeti temizle
+        });
+    </script>
+</body>
+</html>
+<script>
+    const { MongoClient } = require('mongodb');
+
+async function saveToMongoDB() {
+  const url = 'mongodb://localhost:27017';
+  const client = new MongoClient(url);
+
+  try {
+    await client.connect();
+    const db = client.db('ecommerce');
+    const cartCollection = db.collection('cartItems');
+
+    const cartItems = JSON.parse(localStorage.getItem('cartItems') || '[]');
+    await cartCollection.insertMany(cartItems);
+
+    console.log('Veriler MongoDB\'ye kaydedildi!');
+  } catch (err) {
+    console.error(err);
+  } finally {
+    await client.close();
+  }
+}
+
+saveToMongoDB();
+</script>

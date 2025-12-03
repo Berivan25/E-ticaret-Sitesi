@@ -1,0 +1,88 @@
+<section class="address-book-section">
+    <h2>Adres Defterim</h2>
+
+    <div id="noAddressMessage" style="display: none; padding: 15px; border: 1px dashed #ccc; background-color: #f9f9f9; text-align: center;">
+        <p>Henüz kayıtlı bir adresiniz bulunmamaktadır.</p>
+        <button id="addAddressButton">Adres Ekle</button>
+    </div>
+
+    <div id="addressDetails" style="display: none; border: 1px solid #ddd; padding: 20px; border-radius: 8px; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h3>Kayıtlı Adresiniz</h3>
+        <p><strong>Ad Soyad:</strong> <span id="displayAdSoyad"></span></p>
+        <p><strong>Telefon:</strong> <span id="displayTelefon"></span></p>
+        <p><strong>Adres:</strong> <span id="displayAdres"></span></p>
+        <p><strong>Fatura Tipi:</strong> <span id="displayFaturaTipi"></span></p>
+        <p><strong>TC Kimlik No:</strong> <span id="displayTcKimlik"></span></p>
+        <button id="editAddressButton" style="margin-top: 10px;">Adresi Düzenle</button>
+    </div>
+
+    </section>
+    <script>
+    document.addEventListener('DOMContentLoaded', async function() {
+        const token = localStorage.getItem('token');
+        if (!token) {
+            // Kullanıcı giriş yapmamışsa, giriş sayfasına yönlendir
+            window.location.href = '/giris'; // Backend'deki giriş rotanıza göre ayarla
+            return;
+        }
+
+        const noAddressMessage = document.getElementById('noAddressMessage');
+        const addressDetails = document.getElementById('addressDetails');
+        const addAddressButton = document.getElementById('addAddressButton');
+        const editAddressButton = document.getElementById('editAddressButton');
+
+        // Adres Ekle butonuna tıklandığında devam.html sayfasına yönlendir
+        if (addAddressButton) {
+            addAddressButton.addEventListener('click', function() {
+                window.location.href = 'devam.html'; // Adres ekleme sayfanız
+            });
+        }
+        
+        // Adresi Düzenle butonuna tıklandığında devam.html sayfasına yönlendir
+        if (editAddressButton) {
+            editAddressButton.addEventListener('click', function() {
+                window.location.href = 'devam.html'; // Adres düzenleme sayfanız (aynı sayfa olabilir)
+            });
+        }
+
+
+        try {
+            const response = await fetch('/api/users/get-address', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+
+            if (response.ok) {
+                const addressData = await response.json();
+                // Adres bilgileri varsa, göster
+                document.getElementById('displayAdSoyad').textContent = `${addressData.isim || ''} ${addressData.soyisim || ''}`;
+                document.getElementById('displayTelefon').textContent = addressData.telefon || '';
+                document.getElementById('displayAdres').textContent = `${addressData.adres || ''}, ${addressData.ilce || ''}/${addressData.sehir || ''}`;
+                document.getElementById('displayFaturaTipi').textContent = addressData.faturaTipi || '';
+                document.getElementById('displayTcKimlik').textContent = addressData.tcKimlik || 'Belirtilmedi';
+
+                noAddressMessage.style.display = 'none'; // "Adres yok" mesajını gizle
+                addressDetails.style.display = 'block';   // Adres detaylarını göster
+
+            } else if (response.status === 404) {
+                // Kayıtlı adres bulunamadıysa
+                noAddressMessage.style.display = 'block'; // "Adres yok" mesajını göster
+                addressDetails.style.display = 'none';    // Adres detaylarını gizle
+            } else if (response.status === 401) {
+                alert('Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.');
+                localStorage.removeItem('token');
+                window.location.href = '/giris';
+            } else {
+                throw new Error('Adres bilgileri çekilirken bir hata oluştu.');
+            }
+        } catch (error) {
+            console.error('Hesabım adres yükleme hatası:', error);
+            // Hata durumunda da "Adres yok" mesajını gösterebilir veya bir hata mesajı yazdırabilirsiniz.
+            noAddressMessage.textContent = 'Adres bilgileri yüklenirken bir hata oluştu.';
+            noAddressMessage.style.display = 'block';
+            addressDetails.style.display = 'none';
+        }
+    });
+</script>

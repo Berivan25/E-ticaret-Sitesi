@@ -1,0 +1,520 @@
+/* Bu satır zaten dosyanızın en başında olmalıydı, kontrol edin */
+/**, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 380px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #eee;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px 0;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+    font-size: 1.1em;
+}
+
+.tab.active {
+    color: #333;
+    background-color: #f0f0f0;
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #007bff;
+}
+
+.form-wrapper {
+    padding: 20px;
+}
+
+.form {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.form.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+/* Bu bölümdeki padding-right değerini güncelleyin */
+/*.form input[type="email"],
+.form input[type="password"],
+.form input[type="text"],
+.form input[type="tel"] {
+    width: 100%;
+    padding: 12px;
+    padding-right: 50px; /* Burayı 50px yaptık (önceden 45px idi) */
+   /* margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.form input[type="email"]:focus,
+.form input[type="password"]:focus,
+.form input[type="text"]:focus,
+.form input[type="tel"]:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+}
+
+.password-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.password-container input {
+    /* Bu kuralı kaldırabilirsiniz, yukarıdaki genel input kuralı kapsıyor */
+    /* veya sadece margin-bottom: 0; kalabilir eğer başka bir özelliği değişecekse */
+   /* margin-bottom: 0; 
+}
+
+/* Bu bölümdeki right değerini güncelleyin */
+/*.toggle-password {
+    position: absolute;
+    right: 20px; /* Burayı 20px yaptık (önceden 15px idi) */
+  /*  top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #888;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: #333;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.primary-btn {
+    background-color: #007bff;
+}
+
+.primary-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+.google-btn {
+    background-color: #DB4437;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.google-btn i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+.google-btn:hover {
+    background-color: #c23321;
+    transform: translateY(-1px);
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    margin-bottom: 15px;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.forgot-password:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+.checkbox-container {
+    display: block;
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #555;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #eee;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #ddd;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    -webkit-transform: rotate(45deg);
+    -ms-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+.password-strength-message {
+    font-size: 0.85em;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    text-align: left;
+    min-height: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.password-strength-message.weak {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.password-strength-message.medium {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.password-strength-message.strong {
+    color: #28a745;
+    font-weight: bold;
+}*/
+
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f7f7f7;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Header Styles */
+    header {
+      background-color: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 24px;
+      color: #e91e63;
+    }
+    header nav a {
+      margin-left: 20px;
+      color: #666;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    header nav a:hover {
+      color: #e91e63;
+    }
+    /* Main Content Styles */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 400px;
+      width: 100%;
+      background-color: #fff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .tab {
+      flex: 1;
+      padding: 15px;
+      text-align: center;
+      background-color: #f9f9f9;
+      cursor: pointer;
+      font-size: 16px;
+      color: #666;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .tab.active {
+      background-color: #fff;
+      color: #e91e63;
+      font-weight: bold;
+      border-bottom: 2px solid #e91e63;
+    }
+    .tab:hover {
+      background-color: #fff;
+      color: #e91e63;
+    }
+    .form-section {
+      padding: 30px;
+      display: none;
+    }
+    .form-section.active {
+      display: block;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 20px;
+      color: #222;
+      text-align: center;
+      display: none; /* Sekme başlıkları olduğu için h2'yi gizliyoruz */
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 5px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #e91e63;
+    }
+    .error-message {
+      color: #e91e63;
+      font-size: 12px;
+      margin-top: 5px;
+      display: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .login-btn {
+      background-color: #e91e63;
+      color: #fff;
+    }
+    .register-btn {
+      background-color: #666;
+      color: #fff;
+    }
+    .login-btn:hover {
+      background-color: #c2185b;
+    }
+    .register-btn:hover {
+      background-color: #555;
+    }
+    /* Footer Styles */
+    footer {
+      background-color: #333;
+      color: #fff;
+      padding: 20px;
+      box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .footer-content p {
+      margin: 0;
+      font-size: 14px;
+    }
+    .card {
+      display: flex;
+      gap: 15px;
+    }
+    .social-link1, .social-link3, .social-link4 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background-color: #555;
+      border-radius: 50%;
+      transition: background-color 0.3s;
+    }
+    .social-link1:hover, .social-link3:hover, .social-link4:hover {
+      background-color: #e91e63;
+    }
+    .social-link1 svg, .social-link3 svg, .social-link4 svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff;
+    }
+    @media (max-width: 480px) {
+      .container {
+        margin: 10px;
+      }
+      .form-section {
+        padding: 20px;
+      }
+      .tab {
+        padding: 10px;
+        font-size: 14px;
+      }
+      header h1 {
+        font-size: 20px;
+      }
+      header nav a {
+        font-size: 14px;
+        margin-left: 10px;
+      }
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-content p {
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+      .card {
+        justify-content: center;
+      }
+      .social-link1, .social-link3, .social-link4 {
+        width: 35px;
+        height: 35px;
+      }
+      .social-link1 svg, .social-link3 svg, .social-link4 svg {
+        width: 18px;
+        height: 18px;
+      }
+      
+    }
+
+        
+  .message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: none; 
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}

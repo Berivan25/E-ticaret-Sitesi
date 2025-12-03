@@ -1,0 +1,380 @@
+/*body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sepet-sayfasi {
+  display: flex;
+  max-width: 960px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.05);
+  flex-direction: row;
+}
+
+.sepet-sol {
+  flex: 0 0 55%; /* Genişliği azaltıldı */
+/*  padding: 20px;
+  border-right: 1px solid #eee;
+  margin-right: 40px; /* Sağ marjin artırıldı */
+/*}
+
+.sepet-baslik {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sepet-baslik h2 {
+  font-size: 1.5rem;
+  color: #343a40;
+  margin: 0;
+}
+
+.sepet-baslik a {
+  color: #dc3545;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.sepet-baslik a i {
+  margin-left: 5px;
+}
+
+.kargo-uyari {
+  background-color: #d1fae5;
+  color: #0f5132;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.kargo-uyari i {
+  margin-right: 10px;
+  font-size: 1.2rem;
+}
+
+.sepet-urun-listesi {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sepet-urun-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+  position: relative;
+}
+
+.sepet-urun-item:last-child {
+  border-bottom: none;
+}
+
+.urun-gorsel {
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 4px;
+  margin-right: 15px;
+}
+
+.urun-gorsel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.urun-bilgiler {
+  flex-grow: 1;
+}
+
+.urun-adi {
+  font-weight: bold;
+  color: #343a40;
+  margin-bottom: 5px;
+  font-size: 1rem;
+}
+
+.urun-varyant {
+  color: #6c757d;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.urun-adet-kontrol {
+  display: flex;
+  align-items: center;
+}
+
+.urun-adet-kontrol button {
+  background-color: #f8f9fa;
+  color: #495057;
+  border: 1px solid #ced4da;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.urun-adet-kontrol input[type="number"] {
+  width: 40px;
+  text-align: center;
+  margin: 0 5px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 5px;
+  font-size: 0.9rem;
+}
+
+.urun-fiyat {
+  width: 120px;
+  text-align: right;
+}
+
+.eski-fiyat {
+  text-decoration: line-through;
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-right: 5px;
+}
+
+.indirimli-fiyat {
+  color: #dc3545;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.urun-sil {
+  background: none;
+  border: none;
+  color: #dc3545;
+  font-size: 1.2rem;
+  cursor: pointer;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.alisverise-devam {
+  padding-top: 15px;
+  text-align: left;
+}
+
+.alisverise-devam a {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.sepet-sag {
+  flex: 0 0 45%; /* Genişliği artırıldı */
+ /* padding: 20px;
+  background-color: #f8f9fa;
+  margin-left: -40px; /* Sol marjin artırıldı */
+/*}
+
+.siparis-ozeti h3 {
+  font-size: 1.2rem;
+  color: #343a40;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.ozet-satir {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.ozet-satir.toplam {
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding-top: 5px;
+  border-top: 1px solid #eee;
+  margin-top: 15px;
+}
+
+.ucretsiz {
+  color: #c1531b;
+  font-weight: bold;
+}
+
+.ozet-ayrac {
+  border-bottom: 1px solid #eee;
+  margin: 15px 0;
+}
+
+.alisverisi-tamamla {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.alisverisi-tamamla:hover {
+  background-color: #1e7e34;
+}
+
+.hediye-ceki,
+.hediye-paketi {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #fff;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #495057;
+  cursor: pointer;
+  justify-content: space-between;
+}
+
+.hediye-ceki i:first-child,
+.hediye-paketi i:first-child {
+  margin-right: 10px;
+  font-size: 1.1rem;
+  color: #6c757d;
+}
+
+.sag-ok {
+  margin-left: auto;
+  color: #6c757d;
+}
+
+#bos-sepet-mesaji {
+  padding: 20px;
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+}*/
+
+  body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .cart-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .cart-header {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .cart-table th, .cart-table td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    .cart-table th {
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+    }
+    .cart-table td {
+      vertical-align: middle;
+    }
+    .cart-item-image {
+      width: 80px;
+      height: auto;
+      border-radius: 4px;
+    }
+    .cart-item-details {
+      font-size: 14px;
+    }
+    .cart-item-details p {
+      margin: 5px 0;
+    }
+    .remove-button {
+      background-color: #666;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      float: right;
+    }
+    .remove-button:hover {
+      background-color: #444;
+    }
+    .cart-summary {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+    .cart-summary div {
+      margin-left: 20px;
+      font-size: 16px;
+    }
+    .cart-summary .total {
+      font-weight: bold;
+    }
+    .coupon-section {
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .coupon-section input {
+      padding: 5px;
+      font-size: 14px;
+    }
+    .coupon-section button {
+      padding: 5px 10px;
+      background-color: #e91e63;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .coupon-section button:hover {
+      background-color: #c2185b;
+    }
+    .cart-buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-buttons button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .continue-shopping {
+      background-color: #666;
+      color: #fff;
+    }
+    .checkout {
+      background-color: #e91e63;
+      color: #fff;
+    }

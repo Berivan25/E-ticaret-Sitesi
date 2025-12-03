@@ -1,0 +1,320 @@
+/*
+
+.urun-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    justify-content: flex-start;
+}
+
+.urun-kart {
+    flex: 1 1 calc(25% - 20px); /* 4 ürün sığar */
+ /*   max-width: calc(25% - 20px); /* taşmayı engeller */
+ /*   box-sizing: border-box;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+        .urun-gorsel {
+            position: relative;
+        }
+
+        .urun-gorsel img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .favori-ikon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .indirim-etiketi {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .urun-bilgiler {
+            padding: 15px;
+        }
+
+        .urun-adi {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .stok-kodu {
+            color: #777;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .urun-fiyatlar {
+            display: flex;
+            align-items: center;
+        }
+
+        .eski-fiyat {
+            text-decoration: line-through;
+            color: #777;
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+
+        .indirimli-fiyat {
+            color: #d9534f;
+            font-weight: bold;
+            font-size: 1.1em;
+        }   */
+
+
+
+        /* Ürün listesi ana kapsayıcı */
+.urun-listesi {
+  display: flex;
+  flex-wrap: wrap; /* Çok ürün varsa alt satıra geçer */
+  gap: 20px; /* ürünler arasındaki boşluk */
+  padding: 20px;
+  justify-content: flex-start;
+}
+
+/* Ürün kartları */
+.urun-kart {
+  flex: 1 1 calc(25% - 20px); /* 4 ürün yan yana */
+  max-width: calc(25% - 20px);
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative; /* favori ikonu için */
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Resim kapsayıcı */
+.urun-gorsel img {
+  width: 100%;
+  height: auto; /* Oran korur, tam görünmesini sağlar */
+  display: block;
+  object-fit: contain; /* Resmin tamamını gösterir, kırpma yapmaz */
+}
+/* Favori ikon */
+.favori-ikon.aktif {
+  color: red;
+}
+
+.favori-ikon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: #333;
+  transition: background-color 0.3s;
+}
+
+.favori-ikon:hover {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+/* Ürün bilgileri */
+.urun-bilgiler {
+  padding: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.urun-adi {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.stok-kodu {
+  color: #777;
+  font-size: 0.9em;
+  margin-bottom: 10px;
+}
+
+/* Fiyatlar */
+.urun-fiyatlar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eski-fiyat {
+  text-decoration: line-through;
+  color: #777;
+  font-size: 0.9em;
+}
+
+.indirimli-fiyat {
+  color: #d9534f;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+/* Mobil uyumlu */
+@media(max-width: 1024px) {
+  .urun-kart {
+    flex: 1 1 calc(33.33% - 20px);
+    max-width: calc(33.33% - 20px);
+  }
+}
+
+@media(max-width: 768px) {
+  .urun-kart {
+    flex: 1 1 calc(50% - 20px);
+    max-width: calc(50% - 20px);
+  }
+}
+
+@media(max-width: 480px) {
+  .urun-kart {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+.giris-modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.giris-modal-icerik {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.giris-modal-buttons button {
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.giris-modal-buttons button:first-child {
+  background-color: #ccc;
+}
+
+.giris-modal-buttons button:last-child {
+  background-color: #007bff;
+  color: white;
+}
+
+/* CSS/urunler.css veya CSS/style.css dosyanıza ekleyin */
+
+.favori-ikon {
+    cursor: pointer;
+    position: absolute; /* Veya ürün kartınızın yapısına göre ayarlanabilir */
+    top: 10px; /* Veya istediğiniz bir pozisyon */
+    right: 10px; /* Veya istediğiniz bir pozisyon */
+    font-size: 24px; /* İkon boyutu */
+    color: #ccc; /* Varsayılan boş kalp rengi */
+    transition: color 0.3s ease; /* Renk değişimi animasyonu */
+    z-index: 10; /* Diğer elemanların üzerinde olmasını sağlar */
+}
+
+.favori-ikon.aktif .fas {
+    color: red; /* Favoriye eklenince kalp rengi */
+}
+
+/* Eğer sadece .favori-ikon'un rengini değiştiriyorsanız, .aktif için de renk tanımlayın */
+.favori-ikon.aktif {
+    color: red;
+}
+
+
+/* Modal stilleri */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    max-width: 400px;
+    width: 90%;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+}
+
+.modal-content button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#closeModal {
+    background-color: #ccc;
+}
+
+#loginButton {
+    background-color: #007bff;
+    color: white;
+}
+
+

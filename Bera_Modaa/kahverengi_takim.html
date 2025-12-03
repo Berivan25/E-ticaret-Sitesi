@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürünler</title>
+  <link rel="stylesheet" href="CSS/urun_detayları.css"> 
+  <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+ <div class="product-card-container">
+        <div class="image-gallery">
+            <div class="thumbnail-images">
+                <img src="images/kahverengitakım.jpg" alt="Ürün Görseli 1" class="thumbnail active">
+                <img src="images/ikilikahvetakım2.jpg" alt="Ürün Görseli 2" class="thumbnail">
+                <img src="images/ikilikahvetakim3.jpg" alt="Ürün Görseli 3" class="thumbnail">
+               
+            </div>
+            <div class="main-image">
+                <img src="images/kahverengitakım.jpg" alt="Ana Ürün Görseli">
+            </div>
+        </div>
+
+        <div class="product-details">
+            <h1 class="product-name">Kahverengi Takım</h1>
+            <div class="stock-code">STOK KODU: (LP6088)</div>
+
+            <div class="price-info">
+                <span class="original-price">₺600</span>
+                <span class="discounted-price">₺429</span>
+                <span class="discount-percentage">%25</span>
+            </div>
+
+           
+            <div class="size-options">
+                <h3>Beden:</h3>
+                <div class="sizes">
+                    <button class="size-button">38</button>
+                    <button class="size-button active">40</button>
+                    <button class="size-button">42</button>
+                    <button class="size-button disabled">44</button>
+                    <button class="size-button disabled">46</button>
+                    <button class="size-button disabled">48</button>
+                </div>
+            </div>
+
+            <div class="size-chart-link">
+                <a href="#">Beden Tablosu</a>
+            </div>
+            
+            <div class="product-description">
+                <h3>Ürün Açıklaması</h3>
+                <p>
+                    Şıklığı ve rahatlığı bir araya getiren bu Tesettür ikili takım şıklığınıza eşlik eder.
+                </p>
+                <ul>
+                    <li>Kumaş:Polyester </li>
+                    <li>Renk: Acı Kahve</li>
+                    <li>Beden Seçenekleri: 38-48</li>
+                    <li>Stil: İkili Takım</li>
+                </ul>
+            </div>
+
+            
+
+
+            <div class="quantity-selector">
+                <button class="quantity-btn minus">-</button>
+                <input type="text" class="quantity-input" value="1" readonly>
+                <button class="quantity-btn plus">+</button>
+            </div>
+
+           <div class="action-buttons">
+    <a href="sepet.html" class="add-to-cart-link">
+        <button class="add-to-cart-btn">SEPETE EKLE</button>
+    </a>
+    <button class="wishlist-btn" data-product-id="664b4c73b063878b2756d111">
+        <i class="far fa-heart"></i>
+    </button>
+          </div>
+        </div>
+    </div>
+  
+
+
+
+  </body>
+  </html>
+
+
+  <script>
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      // Beden seçenekleri
+      const sizeButtons = document.querySelectorAll('.size-button');
+      sizeButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          if (!button.classList.contains('disabled')) {
+            sizeButtons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+          }
+        });
+      });
+
+      // Adet seçimi
+      const quantityInput = document.querySelector('.quantity-input');
+      const minusBtn = document.querySelector('.quantity-btn.minus');
+      const plusBtn = document.querySelector('.quantity-btn.plus');
+
+      minusBtn.addEventListener('click', () => {
+        let currentValue = parseInt(quantityInput.value);
+        if (currentValue > 1) {
+          quantityInput.value = currentValue - 1;
+        }
+      });
+
+      plusBtn.addEventListener('click', () => {
+        let currentValue = parseInt(quantityInput.value);
+        quantityInput.value = currentValue + 1;
+      });
+
+      // Ana görsel değiştirme
+      const mainProductImage = document.querySelector('.main-image img');
+      const thumbnails = document.querySelectorAll('.thumbnail-images img');
+      thumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', () => {
+          thumbnails.forEach(thumb => thumb.classList.remove('active'));
+          thumbnail.classList.add('active');
+          mainProductImage.src = thumbnail.src;
+        });
+      });
+      
+
+      // Sepete ekleme fonksiyonu
+      const addToCartBtn = document.querySelector('.add-to-cart-btn');
+      addToCartBtn.addEventListener('click', (e) => {
+        console.log("Sepete Ekle button clicked"); // Debugging
+
+        const selectedSize = document.querySelector('.size-button.active')?.textContent || '38';
+        const quantity = parseInt(quantityInput.value);
+        const mainImage = document.querySelector('.main-image img').src;
+        const name = document.querySelector('.product-name').textContent;
+        const color = 'kahverengi'; // Sabit renk
+        const unitPrice = 429; // İndirimli fiyat
+        const totalPrice = quantity * unitPrice;
+
+        const newItem = {
+          image: mainImage,
+          name: name,
+          color: color,
+          size: selectedSize,
+          quantity: quantity,
+          unitPrice: unitPrice,
+          totalPrice: totalPrice
+        };
+
+        console.log("New item to add:", newItem); // Debugging
+
+        // localStorage'dan mevcut sepeti al
+        let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        cartItems.push(newItem);
+        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+        console.log("Updated cartItems in localStorage:", JSON.parse(localStorage.getItem('cartItems'))); // Debugging
+
+        // Sepete yönlendir
+        window.location.href = 'sepet.html';
+      });
+    });
+  
+    // Eğer ayrı bir JS dosyanız varsa (örneğin urun_detay.js), o dosyaya ekleyin
+// Eğer urun_detayları.html içinde bir script tag'iniz varsa, oraya ekleyin.
+
+document.addEventListener('DOMContentLoaded', () => {
+    const addToFavoritesBtn = document.getElementById('addToFavoritesBtn');
+
+    if (addToFavoritesBtn) {
+        addToFavoritesBtn.addEventListener('click', async () => {
+            const token = localStorage.getItem('token');
+
+            if (!token) {
+                alert('Favorilere eklemek için lütfen giriş yapın.');
+                window.location.href = '/giris'; // Giriş sayfasına yönlendir
+                return;
+            }
+
+            // HTML'deki data- niteliklerinden ürün bilgilerini al
+            const stokKodu = addToFavoritesBtn.dataset.stokKodu;
+            const urunAdi = addToFavoritesBtn.dataset.urunAdi;
+            const fiyat = parseFloat(addToFavoritesBtn.dataset.fiyat);
+            const indirimliFiyat = addToFavoritesBtn.dataset.indirimliFiyat ? parseFloat(addToFavoritesBtn.dataset.indirimliFiyat) : null;
+            const resim = addToFavoritesBtn.dataset.resim;
+
+            if (!stokKodu || !urunAdi || !fiyat || !resim) {
+                alert('Ürün bilgileri eksik. Lütfen doğru bir ürün seçin.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/users/favorites/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ stokKodu, urunAdi, fiyat, indirimliFiyat, resim })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert(data.message); // "Ürün favorilere eklendi!"
+                    // Butonun görünümünü değiştirebilirsiniz (örn: "Favorilere Eklendi" yazmak veya kalbi doldurmak)
+                    // addToFavoritesBtn.innerHTML = '<i class="fas fa-heart"></i> Favorilere Eklendi';
+                    // addToFavoritesBtn.disabled = true; // Tekrar eklemeyi engellemek için
+                } else {
+                    alert(data.message || 'Favorilere eklenirken bir hata oluştu.');
+                    if (response.status === 401) { // Token geçersizse
+                        localStorage.removeItem('token');
+                        window.location.href = '/giris';
+                    }
+                }
+            } catch (error) {
+                console.error('Favorilere ekleme hatası:', error);
+                alert('Favorilere eklenirken bir ağ hatası oluştu.');
+            }
+        });
+    }
+});
+  </script>
+  
+    
+
+
+

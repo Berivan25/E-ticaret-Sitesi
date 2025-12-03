@@ -1,0 +1,555 @@
+<!--<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="CSS/sepet.css" />
+<link rel="stylesheet" href="CSS/style.css" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" />
+<title>Sepet Sistemi</title>
+  
+</head>
+<body>
+
+ <!--! Header 
+   <header>
+    <div class="header-row">
+      <div class="container">
+        <div class="header-wrapper">
+          <div class="header-mobile">
+            <i class="bi bi-list"></i>
+          </div>
+
+         
+          <div class="header-left">
+            <a href="#" class="logo">BeRa Moda</a>
+          </div>
+
+          <div class="header-center">
+            <nav class="navigation">
+              <ul class="menu-list">
+                <li class="menu-list-item">
+                  <a href="index.html" class="menu-link">Anasayfa</a>
+                </li>
+
+                 
+                <div class="header-center">
+                  <nav class="navigation">
+                    <ul class="menu-list">
+                      <li class="menu-list-item">
+                        <a href="urunler.html" class="menu-link ">Ürünler</a>
+                      </li>
+                
+                      <div class="header-center">
+                        <nav class="navigation">
+                          <ul class="menu-list">
+                            <li class="menu-list-item">
+                              <a href="#" class="menu-link ">Yeni Gelenler</a>
+                            </li>      
+
+
+                <li class="menu-list-item">
+                  <a href="hakkimizda.html" class="menu-link">Hakkımızda</a>
+                </li>
+              </ul>
+            </nav>
+            <i class="bi bi-x-circle"></i>
+          </div>
+
+          <div class="search">
+            <input type="text" class="search__input" placeholder="Ne Aramıştınız?" />
+            <button class="search__button">
+              <i class="bi bi-search"></i>
+            </button>
+          </div>
+
+          <div class="header-right">
+            <div class="header-right-links">
+              <a href="giris.html" class="header-account"><i class="bi bi-person"></i></a>
+              <a href="favoriler.html"><i class="bi bi-heart"></i></a>
+              <div class="header-cart">
+                <a href="sepet.html" class="header-cart-link">
+                  <i class="bi bi-bag"></i>
+                  <span class="header-cart-count">0</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+-->
+  <!--
+    <div class="sepet-sayfasi">
+        <div class="sepet-sol">
+            <div class="sepet-baslik">
+                <h2>Sepet (<span id="sepet-adet">0</span>)</h2>
+                <button id="sepeti-temizle" class="sepeti-temizle" style="display:none;">Sepeti Temizle <i class="fa-solid  fa-trash"></i></button>
+            </div>
+            <div class="kargo-uyari" style="display:none;">
+                <i class="fa fa-truck"></i>
+                <span>Ücretsiz kargo hakkınız sepetinize uygulandı.</span>
+            </div>
+            <ul class="sepet-urun-listesi" id="sepet-urun-listesi">
+                <li id="bos-sepet-mesaji">Henüz sepete ekleme yapmadınız.</li>
+            </ul>
+            <div class="alisverise-devam">
+                <a href="urunler.html">Alışverişe Devam Et</a>
+            </div>
+        </div>
+        <div class="sepet-sag">
+            <div class="siparis-ozeti">
+                <h3>Sipariş Özeti</h3>
+                <div class="ozet-satir">
+                    <span>Sepet Tutarı</span>
+                    <span id="sepet-toplam-tutar">₺0.00</span>
+                </div>
+                <div class="ozet-satir">
+                    <span>Kargo Ücreti</span>
+                    <span class="ucretsiz" id="kargo-ucreti">Ücretsiz</span>
+                </div>
+                <div class="ozet-ayrac"></div>
+                <div class="ozet-satir toplam">
+                    <span>Toplam Tutar</span>
+                    <span id="toplam-tutar">₺0.00</span>
+                </div>
+                <button id="alisverisi-tamamla" class="alisverisi-tamamla" disabled>Alışverişi Tamamla</button>
+            </div>
+            <div class="hediye-ceki">
+                <i class="fa fa-gift"></i>
+                <span>Hediye Çeki Kullan</span>
+                <i class="fa fa-chevron-right sag-ok"></i>
+            </div>
+            <div class="hediye-paketi">
+                <i class="fa fa-box"></i>
+                <span>Hediye Paketi</span>
+                <span class="ucretsiz">(Ücretsiz)</span>
+                <i class="fa fa-chevron-right sag-ok"></i>
+            </div>
+        </div>
+    </div>
+
+
+
+  -->
+
+
+
+
+
+  <!--  <footer>
+  <div class="footer-content">
+  
+<p>2025 BeRa Moda. Tüm hakları saklıdır.</p>
+ 
+</div>
+<div class="card">
+<a class="social-link1">
+<svg style="color: white" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z" fill="white">
+  </path>
+</svg>
+</a>
+<a class="social-link3">
+<svg viewBox="0 0 16 16" class="bi bi-whatsapp" fill="currentColor" height="16" width="16" xmlns="http://www.w3.org/2000/svg" style="color: white"> <path fill="white" d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"></path> </svg>
+</a>
+<a class="social-link4">
+   <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" fill="#fff"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"></path></svg>
+</a>
+</div>
+   </footer>
+
+-->
+<!--
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+    const sepetUrunListesi = document.getElementById('sepet-urun-listesi');
+    const bosSepetMesaji = document.getElementById('bos-sepet-mesaji');
+    const sepetAdetSpan = document.getElementById('sepet-adet');
+    const sepetToplamTutarSpan = document.getElementById('sepet-toplam-tutar');
+    const toplamTutarSpan = document.getElementById('toplam-tutar');
+    const kargoUcretiSpan = document.getElementById('kargo-ucreti');
+    const sepetiTemizleButton = document.getElementById('sepeti-temizle');
+    const alisverisiTamamlaButton = document.getElementById('alisverisi-tamamla');
+
+    let sepet = localStorage.getItem('sepet') ? JSON.parse(localStorage.getItem('sepet')) : [];
+
+    function sepetiGuncelle() {
+        sepetUrunListesi.innerHTML = '';
+        let toplamTutar = 0;
+        let toplamAdet = 0;
+
+        if (sepet.length === 0) {
+            bosSepetMesaji.style.display = 'block';
+            sepetiTemizleButton.style.display = 'none';
+            kargoUcretiSpan.textContent = 'Ücretsiz';
+            alisverisiTamamlaButton.disabled = true;
+        } else {
+            bosSepetMesaji.style.display = 'none';
+            sepetiTemizleButton.style.display = 'inline-block';
+            alisverisiTamamlaButton.disabled = false;
+
+            sepet.forEach(urun => {
+                const urunItem = document.createElement('li');
+                urunItem.classList.add('sepet-urun-item');
+                urunItem.innerHTML = `
+                    <div class="urun-gorsel">
+                        <img src="${urun.gorsel}" alt="${urun.ad}">
+                    </div>
+                    <div class="urun-bilgiler">
+                        <div class="urun-adi">${urun.ad}</div>
+                        <div class="urun-varyant">${urun.varyant}</div>
+                        <div class="urun-adet-kontrol">
+                            <button class="adet-azalt" data-id="${urun.id}">-</button>
+                            <input type="number" value="${urun.adet}" min="1" class="adet-input" data-id="${urun.id}">
+                            <button class="adet-artir" data-id="${urun.id}">+</button>
+                        </div>
+                    </div>
+                    <div class="urun-fiyat">
+                        <span class="indirimli-fiyat">₺${(urun.fiyat * urun.adet).toFixed(2)}</span>
+                    </div>
+                    <button class="urun-sil" data-id="${urun.id}"><i class="fa fa-times"></i></button>
+                `;
+                sepetUrunListesi.appendChild(urunItem);
+                toplamTutar += urun.fiyat * urun.adet;
+                toplamAdet += urun.adet;
+            });
+        }
+
+        sepetAdetSpan.textContent = toplamAdet;
+        sepetToplamTutarSpan.textContent = `₺${toplamTutar.toFixed(2)}`;
+        toplamTutarSpan.textContent = `₺${toplamTutar.toFixed(2)}`;
+    }
+
+    function urunuSepeteEkle(urunBilgisi) {
+        const urunSepetteMi = sepet.find(item => item.id === urunBilgisi.id);
+        if (urunSepetteMi) {
+            urunSepetteMi.adet++;
+        } else {
+            sepet.push(urunBilgisi);
+        }
+        localStorage.setItem('sepet', JSON.stringify(sepet));
+        sepetiGuncelle();
+    }
+
+    sepetUrunListesi.addEventListener('click', (event) => {
+        if (event.target.classList.contains('adet-artir')) {
+            const urunId = parseInt(event.target.dataset.id);
+            const urun = sepet.find(item => item.id === urunId);
+            if (urun) {
+                urun.adet++;
+                localStorage.setItem('sepet', JSON.stringify(sepet));
+                sepetiGuncelle();
+            }
+        } else if (event.target.classList.contains('adet-azalt')) {
+            const urunId = parseInt(event.target.dataset.id);
+            const urun = sepet.find(item => item.id === urunId);
+            if (urun && urun.adet > 1) {
+                urun.adet--;
+                localStorage.setItem('sepet', JSON.stringify(sepet));
+                sepetiGuncelle();
+            }
+        } else if (event.target.classList.contains('urun-sil')) {
+            const urunId = parseInt(event.target.dataset.id);
+            sepet = sepet.filter(item => item.id !== urunId);
+            localStorage.setItem('sepet', JSON.stringify(sepet));
+            sepetiGuncelle();
+        }
+    });
+
+    sepetiTemizleButton.addEventListener('click', () => {
+        sepet = [];
+        localStorage.removeItem('sepet');
+        sepetiGuncelle();
+    });
+
+    // Örnek ürün ekleme (gerçek uygulamada bu, ürün listesinden veya ürün detay sayfasından yapılmalıdır)
+    // Bu kısmı kendi ürünlerinize göre düzenleyin veya ürün listeleme sayfanızdan bu fonksiyonu çağırın.
+    function ornekUrunEkle() {
+        const urun1 = { id: 1, ad: 'Camel Abiye', varyant: 'Camel, 46', fiyat: 3750, adet: 1, gorsel: 'images/kotyelek.jpg' };
+        const urun2 = { id: 2, ad: 'Bordo Abiye', varyant: 'Bordo, 42', fiyat: 1610, adet: 1, gorsel: 'images/bordo_abiye.jpg' };
+        const urun3 = { id: 3, ad: 'Pudra Abiye', varyant: '46, Pudra', fiyat: 2499, adet: 1, gorsel: 'images/pudra_abiye.jpg' };
+
+        urunuSepeteEkle(urun1);
+        urunuSepeteEkle(urun2);
+        urunuSepeteEkle(urun3);
+    }
+
+    // Sayfa yüklendiğinde sepeti güncelle ve örnek ürünleri ekle (sadece test için)
+    sepetiGuncelle();
+    // ornekUrunEkle(); // Bu satırı kaldırın veya kendi ürün ekleme mantığınızı buraya yazın.
+});
+
+
+</script>
+
+
+
+</body>
+</html>
+-->
+<!--
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alışveriş Sepetiniz</title>
+  <link rel="stylesheet" href="CSS/sepet.css" />
+  <script src="js_dosyaları/sepet.js"></script>
+  
+  
+  
+</head>
+<body>
+  <div class="cart-container">
+    <div class="cart-header">ALIŞVERİŞ SEPETİNİZ</div>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>ÜRÜN</th>
+          <th>DETAY</th>
+          <th>RENK/BEDEN</th>
+          <th>ADET</th>
+          <th>BİRİM Fiyat</th>
+          <th>TOPLAM Fiyat</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+         Cart items will be dynamically added here 
+      </tbody>
+    </table>
+    <div class="cart-summary">
+      <div>ÜRÜNLER: <span id="items-total">237.97 TL</span></div>
+      <div>KARGO: Ücretsiz</div>
+      <div class="total">TOPLAM: <span id="grand-total">237.97 TL</span></div>
+    </div>
+    <div class="coupon-section">
+      <input type="text" id="coupon-input" placeholder="Kupon Kodu">
+      <button onclick="applyCoupon()">Uygula</button>
+    </div>
+    <div class="cart-buttons">
+      <button class="continue-shopping" onclick="window.location.href='index.html'">← ALIŞVERİŞE DEVAM ET</button>
+      <button class="checkout" onclick="window.location.href='https://example.com/checkout'">DEVAM →</button>
+    </div>
+  </div>
+
+  
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alışveriş Sepetiniz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+    .cart-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .cart-header {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    .cart-table th, .cart-table td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    .cart-table th {
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+    }
+    .cart-table td {
+      vertical-align: middle;
+    }
+    .cart-item-image {
+      width: 80px;
+      height: auto;
+      border-radius: 4px;
+    }
+    .cart-item-details {
+      font-size: 14px;
+    }
+    .cart-item-details p {
+      margin: 5px 0;
+    }
+    .remove-button {
+      background-color: #666;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      float: right;
+    }
+    .remove-button:hover {
+      background-color: #444;
+    }
+    .cart-summary {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+    .cart-summary div {
+      margin-left: 20px;
+      font-size: 16px;
+    }
+    .cart-summary .total {
+      font-weight: bold;
+    }
+    .coupon-section {
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .coupon-section input {
+      padding: 5px;
+      font-size: 14px;
+    }
+    .coupon-section button {
+      padding: 5px 10px;
+      background-color: #e91e63;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .coupon-section button:hover {
+      background-color: #c2185b;
+    }
+    .cart-buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+    .cart-buttons button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .continue-shopping {
+      background-color: #666;
+      color: #fff;
+    }
+    .checkout {
+      background-color: #e91e63;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="cart-container">
+    <div class="cart-header">ALIŞVERİŞ SEPETİNİZ</div>
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>ÜRÜN</th>
+          <th>DETAY</th>
+          <th>RENK/BEDEN</th>
+          <th>ADET</th>
+          <th>BİRİM Fiyat</th>
+          <th>TOPLAM Fiyat</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <!-- Cart items will be dynamically added here -->
+      </tbody>
+    </table>
+    <div class="cart-summary">
+      <div>ÜRÜNLER: <span id="items-total">0.00 TL</span></div>
+      <div>KARGO: Ücretsiz</div>
+      <div class="total">TOPLAM: <span id="grand-total">0.00 TL</span></div>
+    </div>
+    <div class="coupon-section">
+      <input type="text" id="coupon-input" placeholder="Kupon Kodu">
+      <button onclick="applyCoupon()">Uygula</button>
+    </div>
+    <div class="cart-buttons">
+      <button class="continue-shopping" onclick="window.location.href='urunler.html'">← ALIŞVERİŞE DEVAM ET</button>
+      <button class="checkout" onclick="window.location.href='devam.html'">DEVAM →</button>
+    </div>
+  </div>
+
+  <script>
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    console.log("Cart items loaded on sepet.html:", cartItems); // Debugging
+
+    function renderCartItems() {
+      const cartItemsContainer = document.getElementById("cart-items");
+      cartItemsContainer.innerHTML = "";
+      let total = 0;
+      cartItems.forEach((item, index) => {
+        total += item.totalPrice;
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td><img src="${item.image}" alt="${item.name}" class="cart-item-image"></td>
+          <td class="cart-item-details">
+            <p>${item.name}</p>
+          </td>
+          <td class="cart-item-details">
+            <p>Renk: ${item.color}</p>
+            <p>Beden: ${item.size}</p>
+          </td>
+          <td>${item.quantity}</td>
+          <td>${item.unitPrice.toFixed(2)} TL</td>
+          <td>${item.totalPrice.toFixed(2)} TL <button class="remove-button" onclick="removeItem(${index})">Sepetten Çıkar</button></td>
+        `;
+        cartItemsContainer.appendChild(row);
+      });
+      document.getElementById("items-total").textContent = `${total.toFixed(2)} TL`;
+      document.getElementById("grand-total").textContent = `${total.toFixed(2)} TL`;
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    }
+
+    function removeItem(index) {
+      cartItems.splice(index, 1);
+      renderCartItems();
+    }
+
+    function applyCoupon() {
+      const couponInput = document.getElementById("coupon-input").value;
+      if (couponInput === "INDIRIM10") {
+        let total = parseFloat(document.getElementById("items-total").textContent);
+        total *= 0.9; // 10% discount
+        document.getElementById("items-total").textContent = `${total.toFixed(2)} TL`;
+        document.getElementById("grand-total").textContent = `${total.toFixed(2)} TL`;
+        alert("Kupon başarıyla uygulandı! %10 indirim yapıldı.");
+      } else {
+        alert("Geçersiz kupon kodu!");
+      }
+      document.getElementById("coupon-input").value = "";
+    }
+
+    window.onload = renderCartItems;
+
+    
+  </script>
+</body>
+</html>

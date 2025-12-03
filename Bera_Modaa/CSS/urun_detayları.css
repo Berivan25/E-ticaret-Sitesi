@@ -1,0 +1,435 @@
+/* Genel Ayarlar ve Reset */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    margin: 20px;
+    padding: 0;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Kartın üstten başlaması için */
+    min-height: 100vh;
+}
+
+.product-card-container {
+    display: flex;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    max-width: 1200px; /* Genişlik ayarı */
+    width: 100%;
+    gap: 20px;
+    flex-wrap: wrap; /* Küçük ekranlarda alt alta düşmesi için */
+}
+
+/* Resim Galerisi */
+.image-gallery {
+    display: flex;
+    gap: 15px;
+    flex-shrink: 0; /* Daralmamasını sağlar */
+}
+
+.thumbnail-images {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.thumbnail-images img {
+    width: 60px; /* Görseldeki boyutlara yakın */
+    height: 80px; /* Görseldeki boyutlara yakın */
+    object-fit: cover;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.thumbnail-images img.active,
+.thumbnail-images img:hover {
+    border-color: #007bff; /* Seçili veya hover durumu */
+}
+
+.main-image img {
+    max-width: 400px; /* Ana görselin genişliği */
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* Ürün Detayları */
+.product-details {
+    flex: 1; /* Kalan alanı kaplaması için */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Öğeler arası boşluk */
+    padding-left: 20px;
+}
+
+.product-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
+
+.stock-code {
+    font-size: 14px;
+    color: #666;
+}
+
+.price-info {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 18px;
+}
+
+.discounted-price {
+    font-size: 28px; /* Görseldeki gibi daha büyük */
+    font-weight: bold;
+    color: #000; /* Siyah olarak görünüyor */
+}
+
+.discount-percentage {
+    background-color: #28a745; /* Yeşil indirim etiketi */
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Renk Seçenekleri */
+.color-options h3,
+.size-options h3 {
+    font-size: 16px;
+    font-weight: normal; /* Görseldeki gibi */
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%; /* Yuvarlak */
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.color-swatch.active,
+.color-swatch:hover {
+    border-color: #007bff; /* Seçili veya hover durumu */
+    box-shadow: 0 0 0 2px #007bff; /* Ekstra vurgu */
+}
+
+/* Beden Seçenekleri */
+.sizes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.size-button {
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    color: #333;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.size-button:hover:not(.disabled) {
+    background-color: #e9e9e9;
+}
+
+.size-button.active {
+    background-color: #000; /* Görseldeki gibi siyah arkaplan */
+    color: #fff;
+    border-color: #000;
+}
+
+.size-button.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #eee;
+    color: #999;
+}
+
+/* Beden Tablosu Linki */
+.size-chart-link a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.size-chart-link a:hover {
+    text-decoration: underline;
+}
+
+/* Ürün Açıklaması */
+.product-description {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.product-description h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.product-description p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.product-description ul {
+    list-style: square;
+    padding-left: 20px;
+    color: #555;
+}
+
+.product-description li {
+    margin-bottom: 5px;
+}
+
+/* Adet Seçici */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: fit-content; /* İçeriğine göre genişlik */
+}
+
+.quantity-btn {
+    background-color: #f0f0f0;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #555;
+    border-radius: 5px;
+}
+
+.quantity-btn.minus {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 1px solid #ccc;
+}
+
+.quantity-btn.plus {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: 1px solid #ccc;
+}
+
+.quantity-input {
+    width: 40px;
+    text-align: center;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    /*-moz-appearance: textfield; /* Firefox için okları gizle */
+}
+
+/* Sayı inputları için okları gizle */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* İşlem Butonları */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Yeni eklenen A etiketi için stil ayarlaması */
+.add-to-cart-link {
+    flex: 1; /* Butonun aynı genişlikte kalmasını sağlar */
+    text-decoration: none; /* Alt çizgiyi kaldırır */
+    display: block; /* Genişliği kaplamasını sağlar */
+}
+
+.add-to-cart-btn {
+    width: 100%; /* A etiketi içindeyken tam genişlik almasını sağlar */
+    padding: 12px 20px;
+    background-color: #000; /* Görseldeki gibi siyah buton */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    /* A etiketi içindeki butonun kendi stiline sahip olması için */
+    display: block;
+    text-align: center;
+    box-sizing: border-box; /* Padding'in genişliği etkilemesini önler */
+}
+
+.add-to-cart-btn:hover {
+    background-color: #333;
+}
+
+.wishlist-btn {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 12px 15px;
+    cursor: pointer;
+    font-size: 18px; /* İkon boyutu */
+    color: #666;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-btn:hover {
+    border-color: #007bff;
+    color: #007bff;
+}
+
+/* Medya Sorguları (Responsive tasarım için) */
+@media (max-width: 992px) {
+    .product-card-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .image-gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .thumbnail-images {
+        flex-direction: row; /* Küçük resimleri yatay yap */
+        overflow-x: auto; /* Yatay kaydırma ekle */
+        width: 100%;
+        justify-content: center;
+        padding-bottom: 10px; /* Kaydırma çubuğu için boşluk */
+    }
+
+    .main-image img {
+        max-width: 100%; /* Ana görseli tam genişlik yap */
+    }
+
+    .product-details {
+        padding-left: 0;
+        padding-top: 20px;
+        text-align: center; /* Metinleri ortala */
+    }
+
+    .price-info,
+    .color-options .colors,
+    .size-options .sizes,
+    .quantity-selector,
+    .action-buttons {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .product-name {
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .product-card-container {
+        padding: 15px;
+    }
+
+    .thumbnail-images img {
+        width: 50px;
+        height: 65px;
+    }
+
+    .main-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .product-name {
+        font-size: 20px;
+    }
+
+    .original-price, .discounted-price {
+        font-size: 24px;
+    }
+
+    .add-to-cart-btn {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    .wishlist-btn {
+        padding: 10px 12px;
+        font-size: 16px;
+    }
+}
+
+.wishlist-btn.favoride .far.fa-heart::before {
+    content: '\f004'; /* Dolu kalp ikonu (Font Awesome 5 free) */
+    font-weight: 900; /* Kalınlık gerekebilir */
+}
+
+.wishlist-btn.favoride {
+    color: red; /* Favoriye eklendiğinde kalp rengini kırmızı yapar */
+}
+
+/* CSS/urun_detayları.css veya CSS/style.css dosyanıza ekleyin */
+
+.wishlist-btn {
+    background-color: transparent;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 1.2em;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    color: #ccc; /* Varsayılan boş kalp rengi */
+}
+
+.wishlist-btn:hover {
+    border-color: #f00; /* Hover rengi */
+    color: #f00;
+}
+
+.wishlist-btn .fa-heart { /* FontAwesome ikonunun kendisi için */
+    color: inherit; /* Üst elementten rengi alsın */
+}
+
+.wishlist-btn.aktif {
+    background-color: #f00; /* Aktif olunca arka plan rengi */
+    color: #fff; /* Aktif olunca buton yazı/ikon rengi */
+    border-color: #f00;
+}
+
+.wishlist-btn.aktif .fa-heart { /* Aktif olduğunda ikonun rengi */
+    color: #fff; /* Beyaz kalp */
+}
